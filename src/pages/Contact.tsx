@@ -85,7 +85,7 @@ export default function Contact() {
                 </div>
                 <div className="h-[300px] rounded-2xl overflow-hidden shadow-inner border border-slate-100 mt-6">
                    <iframe 
-                    src={BUSINESS_INFO.mapUrl}
+                    src={BUSINESS_INFO.mapEmbedUrl}
                     width="100%" 
                     height="100%" 
                     style={{ border: 0 }} 

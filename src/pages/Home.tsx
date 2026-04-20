@@ -210,7 +210,7 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="order-2 lg:order-1 h-[400px] rounded-3xl overflow-hidden shadow-lg border border-slate-100">
                <iframe 
-                src={BUSINESS_INFO.mapUrl}
+                src={BUSINESS_INFO.mapEmbedUrl}
                 width="100%" 
                 height="100%" 
                 style={{ border: 0 }} 
@@ -247,7 +247,7 @@ export default function Home() {
               
               <div className="mt-10">
                 <a 
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(BUSINESS_INFO.fullAddress)}`}
+                  href={BUSINESS_INFO.mapPlaceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-primary inline-flex items-center gap-2"
