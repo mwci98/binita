@@ -38,9 +38,12 @@ export default function Contact() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             <div>
-              <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-8">Book an Appointment</h1>
-              <p className="text-lg text-slate-600 mb-12">
-                Need to get a document notarized? Use the form below to share your requirements and preferred time, or reach out directly via call or WhatsApp.
+              <div className="inline-block bg-notary-gold text-white px-3 py-1 rounded-md text-[10px] font-black uppercase tracking-widest mb-6">
+                Online Inquiry
+              </div>
+              <h1 className="text-4xl md:text-6xl font-black text-slate-900 mb-8 leading-tight tracking-tight">Contact & <br/> Booking</h1>
+              <p className="text-lg text-slate-600 mb-12 accent-border">
+                Need to get a document notarized? Use the form below to share your requirements, or reach out directly.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
@@ -96,12 +99,10 @@ export default function Contact() {
             </div>
 
             <div>
-              <div className="bg-white p-8 md:p-12 rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/50 sticky top-32">
-                <div className="flex items-center gap-3 mb-8">
-                   <div className="bg-brand-blue/10 text-brand-blue p-3 rounded-xl">
-                      <Calendar size={28} />
-                   </div>
-                   <h2 className="text-2xl font-bold text-slate-900">Guest Inquiry Form</h2>
+              <div className="card p-8 md:p-12 sticky top-32">
+                <div className="mb-8">
+                   <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tighter">Guest Inquiry Form</h2>
+                   <p className="text-[10px] font-black text-notary-gold uppercase tracking-widest mt-1">Free Consultation Request</p>
                 </div>
                 <InquiryForm />
                 <p className="mt-8 text-xs text-slate-400 text-center">

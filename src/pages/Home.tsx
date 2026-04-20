@@ -2,8 +2,8 @@ import { motion } from 'motion/react';
 import { Phone, MessageCircle, ArrowRight, Gavel, FileCheck, ShieldCheck, Clock, MapPin, ChevronRight, Check } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { BUSINESS_INFO, SERVICES, WHATSAPP_PREFILLED_MESSAGE } from '../constants';
-import { InquiryForm } from '../components/InquiryForm';
 import { SEO } from '../components/SEO';
+import { InquiryForm } from '../components/InquiryForm';
 
 export default function Home() {
   const whatsappUrl = `https://wa.me/${BUSINESS_INFO.whatsapp.replace('+', '')}?text=${encodeURIComponent(WHATSAPP_PREFILLED_MESSAGE)}`;
@@ -255,6 +255,41 @@ export default function Home() {
                   Get Directions <MapPin size={18} />
                 </a>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Appointment Form Section */}
+      <section className="py-24 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+            <div>
+              <div className="inline-block bg-notary-gold text-white px-3 py-1 rounded-md text-[10px] font-black uppercase tracking-widest mb-6">
+                Online Booking
+              </div>
+              <h2 className="text-4xl md:text-6xl font-black text-slate-900 mb-8 leading-tight tracking-tight">Book An <br/> Appointment</h2>
+              <p className="text-lg text-slate-600 mb-10 accent-border">
+                Submit an inquiry and we'll get back to you to confirm your slot. For urgent matters, please use WhatsApp directly.
+              </p>
+              
+              <div className="space-y-6">
+                <div className="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm border border-slate-100">
+                  <div className="w-10 h-10 bg-notary-blue/10 text-notary-blue rounded-full flex items-center justify-center font-bold">1</div>
+                  <p className="text-sm font-bold text-slate-700">Enter your basic document details</p>
+                </div>
+                <div className="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm border border-slate-100">
+                  <div className="w-10 h-10 bg-notary-blue/10 text-notary-blue rounded-full flex items-center justify-center font-bold">2</div>
+                  <p className="text-sm font-bold text-slate-700">Choose your preferred service & date</p>
+                </div>
+                <div className="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm border border-slate-100">
+                  <div className="w-10 h-10 bg-notary-blue/10 text-notary-blue rounded-full flex items-center justify-center font-bold">3</div>
+                  <p className="text-sm font-bold text-slate-700">Get a callback same day for confirmation</p>
+                </div>
+              </div>
+            </div>
+            <div className="card p-8 bg-white">
+              <InquiryForm />
             </div>
           </div>
         </div>

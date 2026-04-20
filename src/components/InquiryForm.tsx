@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { CheckCircle2, Loader2 } from 'lucide-react';
+import { BUSINESS_INFO, WHATSAPP_PREFILLED_MESSAGE } from '../constants';
 
 export const InquiryForm = () => {
   const [loading, setLoading] = useState(false);
@@ -22,28 +23,48 @@ export const InquiryForm = () => {
         body: JSON.stringify(data),
       });
 
-      if (!response.ok) throw new Error('Submission failed. Please try again.');
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || 'Submission failed. Please try again.');
+      }
       
       setSuccess(true);
     } catch (err: any) {
-      setError(err.message);
+      console.error('Inquiry Error:', err);
+      setError(err.message || 'Network error. Please check your connection.');
     } finally {
       setLoading(false);
     }
   };
 
   if (success) {
+    const whatsappUrl = `https://wa.me/${BUSINESS_INFO.whatsapp.replace('+', '')}?text=${encodeURIComponent(WHATSAPP_PREFILLED_MESSAGE + ' - Urgent inquiry regarding my submission.')}`;
+    
     return (
       <motion.div 
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="text-center p-12 bg-green-50 border border-green-100 rounded-2xl"
+        className="text-center p-8 bg-slate-50 border-2 border-notary-blue rounded-2xl"
       >
-        <CheckCircle2 size={64} className="mx-auto text-green-500 mb-4" />
-        <h3 className="text-2xl font-bold text-slate-900 mb-2">Inquiry Received!</h3>
-        <p className="text-slate-600">
-          Thank you for reaching out. We will contact you shortly to confirm your appointment or discuss your requirements.
+        <div className="w-16 h-16 bg-notary-blue text-white rounded-full flex items-center justify-center mx-auto mb-6">
+          <CheckCircle2 size={32} />
+        </div>
+        <h3 className="text-2xl font-black text-slate-900 mb-2 uppercase tracking-tight">Inquiry Received!</h3>
+        <p className="text-sm text-slate-600 mb-8 font-medium">
+          Thank you. We will contact you shortly.
         </p>
+        <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+          <p className="text-xs font-black text-notary-gold uppercase tracking-widest mb-4">Urgent Requirement?</p>
+          <a 
+            href={whatsappUrl} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="btn-whatsapp py-3 px-6 flex items-center justify-center gap-2 text-xs"
+          >
+            Message on WhatsApp Now
+          </a>
+        </div>
       </motion.div>
     );
   }

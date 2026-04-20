@@ -11,26 +11,32 @@ async function startServer() {
   const PORT = 3000;
 
   app.use(express.json());
+  app.use(express.urlencoded({ extended: true }));
 
   // API Route for Inquiry
   app.post('/api/inquiry', (req, res) => {
-    const { name, phone, email, service, date, message } = req.body;
-    
-    console.log('--- NEW INQUIRY RECEIVED ---');
-    console.log(`Name: ${name}`);
-    console.log(`Phone: ${phone}`);
-    console.log(`Email: ${email || 'N/A'}`);
-    console.log(`Service: ${service}`);
-    console.log(`Date: ${date || 'N/A'}`);
-    console.log(`Message: ${message || 'No message'}`);
-    console.log('---------------------------');
+    try {
+      const { name, phone, email, service, date, message } = req.body;
+      
+      if (!name || !phone) {
+        return res.status(400).json({ success: false, message: 'Name and Phone are required.' });
+      }
 
-    // In a real app, you'd save to a database or send an email here.
-    // For this prototype, we'll just log and return success.
-    
-    setTimeout(() => {
+      console.log('--- NEW INQUIRY RECEIVED ---');
+      console.log(`Name: ${name}`);
+      console.log(`Phone: ${phone}`);
+      console.log(`Email: ${email || 'N/A'}`);
+      console.log(`Service: ${service}`);
+      console.log(`Date: ${date || 'N/A'}`);
+      console.log(`Message: ${message || 'No message'}`);
+      console.log('---------------------------');
+
+      // Simulate a database save
       res.status(200).json({ success: true, message: 'Inquiry received successfully' });
-    }, 1000); // Simulate network lag
+    } catch (error) {
+      console.error('Error handling inquiry:', error);
+      res.status(500).json({ success: false, message: 'Internal server error' });
+    }
   });
 
   // Health check

@@ -7,11 +7,11 @@ export const BUSINESS_INFO = {
   name: "Binita Talukdar",
   title: "Notary Public",
   location: "Guwahati, Assam, India",
-  fullAddress: "Narengi Tinali, Guwahati, Assam 781026", // Example address
-  phone: "+919876543210", // Dummy placeholder
-  whatsapp: "+919876543210", // International format for wa.me
+  fullAddress: "Binita Talukdar - Notary Public, Zoo-Narengi Rd, Geetanagar, Guwahati, Assam 781024",
+  phone: "+919864227734",
+  whatsapp: "+919864227734", // International format for wa.me
   email: "info@binitatalukdar.com",
-  mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d114584.0326462615!2d91.67610447146522!3d26.140400030589334!2m3!1f0!2f3!1f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x375a5a287f9133ff%3A0x2bbef3e334629123!2sGuwahati%2C%20Assam!5e0!3m2!1sen!2sin!4v1713580000000!5m2!1sen!2sin",
+  mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3580.6409543884487!2d91.7915570754117!3d26.17583327709323!2m3!1f0!2f3!1f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x375a5900222a075d%3A0x2b3b2e14045230cf!2sBinita%20Talukdar%20%E2%80%93%20Notary%20Public%2C%20Guwahati!5e0!3m2!1sen!2sin!4v1713580000000!5m2!1sen!2sin",
   officeHours: {
     weekdays: "10:00 AM - 6:00 PM",
     saturday: "10:00 AM - 2:00 PM",
