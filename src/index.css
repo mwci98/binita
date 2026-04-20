@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&display=swap');
+
+@theme {
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --color-notary-blue: #1e3a8a;
+  --color-notary-gold: #b45309;
+  --color-notary-bg: #ffffff;
+  --color-notary-gray: #f8fafc;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-notary-gray text-slate-800;
+  }
+}
+
+.accent-border {
+  @apply border-l-4 border-notary-gold pl-6;
+}
+
+.legal-card {
+  @apply bg-white border border-slate-200 rounded-xl p-6 shadow-md transition-all hover:shadow-lg;
+}
+
+.btn-blue {
+  @apply bg-notary-blue text-white px-6 py-3 rounded-lg font-bold transition-all hover:opacity-90 active:scale-95;
+}
+
+.btn-whatsapp {
+  @apply bg-[#25d366] text-white px-6 py-3 rounded-lg font-bold transition-all hover:opacity-90 active:scale-95;
+}
+
+.sticky-bar {
+  @apply bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-lg;
+}
+
+.card {
+  @apply bg-white border border-slate-200 shadow-sm rounded-xl;
+}
